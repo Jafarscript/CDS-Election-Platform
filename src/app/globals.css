@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Sans+3:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap');
+
+:root {
+  --navy-deep: #0a0f2e;
+  --navy-mid: #111840;
+  --navy-light: #1a2560;
+  --gold: #c9a227;
+  --gold-light: #e8c45a;
+  --gold-pale: #fdf3dc;
+  --cream: #faf8f2;
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a6a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background-color: var(--cream);
+  color: var(--text-primary);
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-code {
+  font-family: 'Courier Prime', monospace;
+}
+
+/* Ballot card animation */
+.ballot-card {
+  transition: all 0.2s ease;
+}
+
+.ballot-card:hover {
+  transform: translateY(-1px);
+}
+
+/* Custom radio styling */
+.candidate-option input[type='radio']:checked + .candidate-card {
+  border-color: var(--gold);
+  background: var(--gold-pale);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9a227;
+  border-radius: 3px;
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Admin sidebar */
+.admin-nav-item.active {
+  background: rgba(201, 162, 39, 0.15);
+  border-left: 3px solid var(--gold);
+  color: var(--gold);
+}
